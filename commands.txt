@@ -1,0 +1,80 @@
+python -m venv .env 
+
+.env/Scripts/activate
+
+pip install django djangorestframework django-cors-headers djangorestframework-simplejwt
+
+django-admin startproject backend
+
+cd .\backend\
+
+python manage.py startapp accounts
+
+INSTALLED_APPS = [
+    'restframework',
+    'corsheaders',
+    'accounts'
+]
+
+MIDDLEWARE = [
+    'corsheaders.middleware.CorsMiddleware'
+    'django.middleware.common.CommonMiddleware',
+]
+
+CORS_ALLOW_ALL_ORIGINS = True
+AUTH_USER_MODEL = 'accounts.User'
+
+python manage.py makemigrations
+
+python manage.py migrate 
+
+python manage.py runserver  
+
+---------------------react :-----------------------------
+
+npm create vite@latest
+
+npm i axios react-router-dom
+
+```````````````````````````````````````````````````````````````````````````````````````````````
+
+pip install djangorestframework djangorestframework-simplejwt django-filter django-cors-headers
+
+CORS_ALLOW_ALL_ORIGINS = True
+
+INSTALLED_APPS = [
+    'rest_framework',
+    'corsheaders',
+    'django_filters',
+
+    'users',
+    'products',
+    'cart',
+    'orders',
+]
+
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': (
+        'rest_framework_simplejwt.authentication. JWTAuthentication',
+    ),
+    'DEFAULT_PERMISSION_CLASSES': (
+        'rest_framework.permissions.AllowAny',
+    ),
+}
+
+
+python manage.py shell 
+
+>>> from users.models import User
+
+>>> User.objects.create_user(username="test1", password="1234", role="customer")
+<User: test1 (customer)>
+>>> User.objects.create_user(username="seller1", password="1234", role="merchant")
+<User: seller1 (merchant)>
+
+>>> User.objects.all()
+
+SIMPLE_JWT = {
+    'ACCESS_TOKEN_LIFETIME' : timedelta(minutes=60),
+    'AUTH_HEADER_TYPES' : ('Bearer',),
+}
